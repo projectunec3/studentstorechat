@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="StudentBazarChat - Tələbələr üçün alqı-satqı və mesajlaşma platforması"/>
+  <title>StudentBazarChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <div class="logo-icon">SB</div>
+        <span class="logo-text">StudentBazarChat</span>
+      </div>
+    </div>
+    <div class="nav-center" id="navCategories">
+      <button class="cat-btn active" data-cat="all" id="catAll">🏠 Ana Səhifə</button>
+      <button class="cat-btn" data-cat="elektronika" id="catElektronika">📱 Elektronika</button>
+      <button class="cat-btn" data-cat="kitablar" id="catKitablar">📚 Kitablar</button>
+      <button class="cat-btn" data-cat="itmiş" id="catItmis">🔍 İtmiş Əşyalar</button>
+      <button class="cat-btn" data-cat="musiqi" id="catMusiqi">🎸 Musiqi Alətləri</button>
+      <button class="cat-btn" data-cat="vakansiya" id="catVakansiya">💼 Vakansiyalar</button>
+      <button class="cat-btn" data-cat="geyim" id="catGeyim">👗 Geyim</button>
+      <button class="cat-btn" data-cat="diger" id="catDiger">🗂️ Digər</button>
+    </div>
+    <div class="nav-right">
+      <div class="user-avatar" id="userAvatar" title="İstifadəçi">
+        <span id="avatarLetter">?</span>
+      </div>
+      <button class="login-btn" id="loginBtn">Giriş</button>
+    </div>
+  </nav>
+
+  <!-- MOBILE CATEGORY BAR -->
+  <div class="mobile-cats" id="mobileCats">
+    <button class="mcat-btn active" data-cat="all">🏠</button>
+    <button class="mcat-btn" data-cat="elektronika">📱</button>
+    <button class="mcat-btn" data-cat="kitablar">📚</button>
+    <button class="mcat-btn" data-cat="itmiş">🔍</button>
+    <button class="mcat-btn" data-cat="musiqi">🎸</button>
+    <button class="mcat-btn" data-cat="vakansiya">💼</button>
+    <button class="mcat-btn" data-cat="geyim">👗</button>
+    <button class="mcat-btn" data-cat="diger">🗂️</button>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout" id="mainLayout">
+
+    <!-- SIDEBAR: Group List -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Qruplar</h2>
+        <div class="sidebar-search">
+          <input type="text" id="groupSearch" placeholder="Qrup axtar..." autocomplete="off"/>
+        </div>
+      </div>
+      <div class="group-list" id="groupList">
+        <!-- Groups rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- CHAT AREA -->
+    <section class="chat-area" id="chatArea">
+
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">💬</div>
+        <h1 class="welcome-title">StudentBazarChat-a Xoş Gəldiniz!</h1>
+        <p class="welcome-sub">Bir kateqoriya seçin və ya sol tərəfdəki qruplardan birinə basın.</p>
+        <div class="welcome-cats">
+          <div class="wcat" data-cat="elektronika">📱<span>Elektronika</span></div>
+          <div class="wcat" data-cat="kitablar">📚<span>Kitablar</span></div>
+          <div class="wcat" data-cat="itmiş">🔍<span>İtmiş Əşyalar</span></div>
+          <div class="wcat" data-cat="musiqi">🎸<span>Musiqi Alətləri</span></div>
+          <div class="wcat" data-cat="vakansiya">💼<span>Vakansiyalar</span></div>
+          <div class="wcat" data-cat="geyim">👗<span>Geyim</span></div>
+          <div class="wcat" data-cat="diger">🗂️<span>Digər</span></div>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-window" id="chatWindow" style="display:none;">
+        <!-- Chat Header -->
+        <div class="chat-header" id="chatHeader">
+          <button class="back-btn" id="backBtn">←</button>
+          <div class="chat-group-info">
+            <div class="chat-group-icon" id="chatGroupIcon">📱</div>
+            <div>
+              <div class="chat-group-name" id="chatGroupName">Qrup</div>
+              <div class="chat-group-meta" id="chatGroupMeta">0 üzv</div>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button class="icon-btn" title="Axtarış" id="searchMsgBtn">🔍</button>
+          </div>
+        </div>
+
+        <!-- Message Search Bar -->
+        <div class="msg-search-bar" id="msgSearchBar" style="display:none;">
+          <input type="text" id="msgSearchInput" placeholder="Mesajlarda axtar..."/>
+          <button id="closeMsgSearch">✕</button>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer">
+          <!-- Messages rendered by JS -->
+        </div>
+
+        <!-- Image Preview Strip -->
+        <div class="image-preview-strip" id="imagePreviewStrip" style="display:none;">
+          <div class="preview-images" id="previewImages"></div>
+          <button class="clear-all-img" id="clearAllImg">Hamısını sil</button>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-area" id="messageInputArea">
+          <label class="attach-btn" for="imageUpload" title="Şəkil əlavə et">
+            📎
+          </label>
+          <input type="file" id="imageUpload" accept="image/*" multiple style="display:none;"/>
+          <div class="input-wrapper">
+            <textarea id="messageInput" placeholder="Mesaj yazın..." rows="1"></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn" title="Göndər">➤</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" style="display:none;">
+    <div class="modal" id="loginModalBox">
+      <button class="modal-close" id="closeLoginModal">✕</button>
+      <div class="modal-icon">🎓</div>
+      <h2 class="modal-title">Giriş / Qeydiyyat</h2>
+      <p class="modal-sub">Ad daxil edin (istifadəçi adı kimi istifadə olunacaq)</p>
+      <div class="modal-form">
+        <input type="text" id="usernameInput" placeholder="Adınız..." maxlength="30" autocomplete="off"/>
+        <button class="modal-submit" id="submitLogin">Daxil Ol</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" style="display:none;">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-prev" id="lightboxPrev">‹</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Şəkil"/>
+    <button class="lightbox-next" id="lightboxNext">›</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
